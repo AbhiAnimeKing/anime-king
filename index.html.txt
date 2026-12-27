@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anime World</title>
+<style>
+body {
+  margin: 0;
+  background: #10121c;
+  color: white;
+  font-family: Arial;
+}
+header {
+  background: #1c2030;
+  padding: 20px;
+  color: #ff4757;
+  font-size: 25px;
+  font-weight: bold;
+}
+.container { padding: 20px; }
+input {
+  padding: 12px;
+  width: 90%;
+  border-radius: 8px;
+  border: none;
+  margin-bottom: 20px;
+}
+.anime-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+  gap: 15px;
+}
+.card {
+  background: #222638;
+  padding: 10px;
+  border-radius: 10px;
+}
+.card video {
+  width: 100%;
+  border-radius: 8px;
+}
+button {
+  background: #ff4757;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+}
+</style>
+</head>
+<body>
+
+<header>ANIME WORLD 🎌</header>
+
+<div class="container">
+<h2>Watch Anime</h2>
+
+<input id="search" placeholder="Search Anime..."
+oninput="searchAnime()">
+
+<div class="anime-list" id="animeList"></div>
+</div>
+
+<script>
+const anime = [
+  {
+    name: "My Anime Video",
+    video: "videos/anime1.mp4"
+  }
+];
+
+function showAnime(list) {
+  document.getElementById("animeList").innerHTML =
+    list.map(item => `
+      <div class="card">
+        <h3>${item.name}</h3>
+        <video controls preload="metadata">
+          <source src="${item.video}" type="video/mp4">
+        </video>
+      </div>
+    `).join("");
+}
+
+function searchAnime() {
+  const value = document.getElementById("search")
+    .value.toLowerCase();
+
+  showAnime(anime.filter(a =>
+    a.name.toLowerCase().includes(value)
+  ));
+}
+
+showAnime(anime);
+</script>
+
+</body>
+</html>
